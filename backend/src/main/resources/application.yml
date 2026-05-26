@@ -1,0 +1,102 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: spring-ai-alibaba-agent-platform
+
+  datasource:
+    url: jdbc:h2:mem:agent_platform;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      database: 0
+
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+  # Spring AI Alibaba Configuration (v1.0.0.2)
+  ai:
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY:your-api-key}
+      base-url: https://dashscope.aliyuncs.com/compatible-mode
+    chat:
+      options:
+        model: qwen-max
+        temperature: 0.7
+        top-p: 0.9
+
+# Ollama Configuration (Local Models)
+ollama:
+  base-url: http://localhost:11434
+  models:
+    - name: qwen:latest
+      temperature: 0.7
+      top-p: 0.9
+      max-tokens: 2048
+
+# Milvus Configuration
+milvus:
+  host: localhost
+  port: 19530
+  collection-name: agent_knowledge
+
+# File Upload
+file:
+  upload:
+    path: ./uploads
+    max-size: 100MB
+
+# MinIO Configuration
+minio:
+  endpoint: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket: agent-platform
+
+# JWT Configuration
+# 注意：生产环境必须通过环境变量 JWT_SECRET 设置强随机密钥
+# 生成方法：openssl rand -hex 32
+jwt:
+  secret: ${JWT_SECRET:${random.value}}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+# Logging
+logging:
+  level:
+    root: INFO
+    com.alibaba.ai: DEBUG
+  file:
+    name: ./logs/agent-platform.log
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always

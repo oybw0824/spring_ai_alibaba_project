@@ -1,0 +1,23 @@
+package com.alibaba.ai.common.dto;
+
+import lombok.Data;
+
+import java.util.List;
+
+@Data
+public class PageResult<T> {
+    
+    private long total;
+    private int page;
+    private int size;
+    private List<T> data;
+
+    public static <T> PageResult<T> of(long total, int page, int size, List<T> data) {
+        PageResult<T> result = new PageResult<>();
+        result.setTotal(total);
+        result.setPage(page);
+        result.setSize(size);
+        result.setData(data);
+        return result;
+    }
+}
